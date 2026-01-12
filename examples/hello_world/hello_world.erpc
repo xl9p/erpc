@@ -1,5 +1,5 @@
 interface TextService
 {
-    printText(string text) -> bool
+    printText(binary txInput) -> binary
     oneway stopServer()
 }
