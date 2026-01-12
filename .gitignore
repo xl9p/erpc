@@ -87,6 +87,7 @@ EW*.tmp
 # Xcode build folders
 DerivedData/
 Build/
+build
 
 # Generated output
 erpcgen-output
@@ -101,6 +102,8 @@ iar
 mdk
 lpcx
 tags
+
+**/shim
 
 format-files-to-commit.rb
 language\.settings\.xml
