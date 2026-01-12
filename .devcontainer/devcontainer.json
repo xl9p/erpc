@@ -1,0 +1,39 @@
+{
+  "name": "ERPC Dev Container",
+  "dockerFile": "Dockerfile",
+  "context": ".",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopContainer",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "twxs.cmake",
+        "kylinideteam.cmake-intellisence",
+        "ms-vscode.cmake-tools",
+        "ms-vscode.cmake-tools",
+        "ms-vscode.cpptools-extension-pack",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "ms-python.vscode-python-envs",
+        "yzhang.markdown-all-in-one",
+        "exodiusstudios.comment-anchors",
+        "editorconfig.editorconfig"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.profiles.linux": {
+          "bash": {
+            "path": "/bin/bash"
+          }
+        }
+      }
+    }
+  },
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+    "source=vscode-ERPC_Dev-extensions,target=/root/.vscode-server/extensions,type=volume",
+    "source=vscode-ERPC_Dev-userdata,target=/root/.vscode-server/userdata,type=volume",
+    "source=${localEnv:HOME}/.ssh,target=/root/.ssh,type=bind,consistency=cached"
+  ]
+}
