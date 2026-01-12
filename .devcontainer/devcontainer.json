@@ -30,6 +30,8 @@
       }
     }
   },
+  "userEnvProbe": "loginInteractiveShell",
+  "postCreateCommand": "bash /workspace/install_dependencies.sh",
   "mounts": [
     "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
     "source=vscode-ERPC_Dev-extensions,target=/root/.vscode-server/extensions,type=volume",
