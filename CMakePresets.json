@@ -7,20 +7,6 @@
   },
   "configurePresets": [
     {
-      "name": "mingw64",
-      "displayName": "Mingw64 eRPC config",
-      "description": "Default Mingw64 preset for eRPC",
-      "generator": "MinGW Makefiles",
-      "binaryDir": "${sourceDir}/build",
-      "cacheVariables": {
-        "CMAKE_C_COMPILER": "gcc",
-        "CMAKE_CXX_COMPILER": "g++"
-      },
-      "environment": {
-        "PATH": "${sourceDir}/mingw64/bin;$penv{PATH}"
-      }
-    },
-    {
       "name": "linux",
       "displayName": "GCC 12.2.0 x86_64-linux-gnu",
       "description": "Using compilers: C = /usr/bin/gcc, CXX = /usr/bin/g++",
@@ -29,6 +15,30 @@
         "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
         "CMAKE_C_COMPILER": "/usr/bin/gcc",
         "CMAKE_CXX_COMPILER": "/usr/bin/g++",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "mingw",
+      "displayName": "GCC 14-win32 i686-w64-mingw32",
+      "description": "Using compilers: C = /usr/bin/i686-w64-mingw32-gcc, CXX = /usr/bin/i686-w64-mingw32-g++",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
+        "CMAKE_C_COMPILER": "/usr/bin/i686-w64-mingw32-gcc",
+        "CMAKE_CXX_COMPILER": "/usr/bin/i686-w64-mingw32-g++",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "mingw64",
+      "displayName": "GCC 14-win32 x86_64-w64-mingw32",
+      "description": "Using compilers: C = /usr/bin/x86_64-w64-mingw32-gcc, CXX = /usr/bin/x86_64-w64-mingw32-g++",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
+        "CMAKE_C_COMPILER": "/usr/bin/x86_64-w64-mingw32-gcc",
+        "CMAKE_CXX_COMPILER": "/usr/bin/x86_64-w64-mingw32-g++",
         "CMAKE_BUILD_TYPE": "Debug"
       }
     }
